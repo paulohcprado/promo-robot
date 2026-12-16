@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PromoRobot</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Banner discreto quando aberto fora do Telegram (preview local) -->
+    <div id="previewBanner" class="preview-banner hidden">
+      Modo teste local no navegador · Para abrir dentro do Telegram, configure <code>WEBAPP_URL</code> em HTTPS.
+    </div>
+
+    <!-- Aviso amigável caso alguém abra o link direto no navegador fora do Telegram -->
+    <section id="telegramOnlyView" class="empty-state hidden">
+      <div class="empty-emoji">📱</div>
+      <h3>Abra pelo Telegram</h3>
+      <p>O PromoRobot funciona integrado ao Telegram para proteger seus alertas e enviar notificações na hora. Abra o bot no Telegram e toque em <strong>Abrir PromoRobot</strong>.</p>
+    </section>
+
+    <div id="mainAppContent">
+    <!-- Abas superiores (Meus alertas / Achadinhos) -->
+    <nav class="segmented-tabs" role="tablist">
+      <button id="tabAlertsBtn" class="tab-btn active" role="tab" aria-selected="true" data-tab="alerts">
+        <span>🔔</span> Meus alertas
+      </button>
+      <button id="tabDealsBtn" class="tab-btn" role="tab" aria-selected="false" data-tab="deals">
+        <span>🔥</span> Achadinhos
+      </button>
+    </nav>
+
+    <!-- ABA 1: MEUS ALERTAS -->
+    <section id="viewAlerts" class="tab-view active">
+      <header class="section-header">
+        <div>
+          <h1>Meus alertas</h1>
+          <p id="alertsSubtitle" class="subtitle">Carregando seus alertas...</p>
+        </div>
+        <button id="helpBtn" class="icon-circle-btn" title="Ajuda" aria-label="Ajuda">?</button>
+      </header>
+
+      <button id="newAlertBtn" class="primary-cta">+ Criar novo alerta</button>
+
+      <div id="alertsList" class="cards-stack"></div>
+
+      <div id="alertsEmpty" class="empty-state hidden">
+        <div class="empty-emoji">🔍</div>
+        <h3>Nenhum alerta ainda</h3>
+        <p>Cadastre o produto que você deseja e a faixa de preço. Eu te aviso no Telegram assim que surgir oferta!</p>
+      </div>
+    </section>
+
+    <!-- ABA 2: ACHADINHOS -->
+    <section id="viewDeals" class="tab-view hidden">
+      <header class="section-header">
+        <div>
+          <h1>Achadinhos</h1>
+          <p id="dealsSubtitle" class="subtitle">Ofertas encontradas nas últimas 48 horas</p>
+        </div>
+        <div class="header-actions">
+          <button id="interestsBtn" class="chip-action-btn" title="Meus interesses">🎯 Interesses</button>
+          <button id="refreshDealsBtn" class="icon-circle-btn" title="Garimpar agora" aria-label="Garimpar agora">↻</button>
+        </div>
+      </header>
+
+      <div class="search-bar">
+        <input id="dealsSearchInput" type="search" placeholder="Filtrar por produto ou loja (ex: pampers, amazon)..." />
+      </div>
+
+      <div id="categoryChips" class="chips-bar"></div>
+
+      <div id="dealsList" class="cards-stack"></div>
+
+      <div id="dealsEmpty" class="empty-state hidden">
+        <div class="empty-emoji">🛒</div>
+        <h3>Nenhuma oferta encontrada</h3>
+        <p>Clique no botão ↻ acima para buscar promoções agora ou limpe o filtro.</p>
+      </div>
+    </section>
+
+    </div>
+
+    <footer class="app-footer">
+      <span id="footerInfo">PromoRobot · Monitor de ofertas no Telegram</span>
+    </footer>
+  </div>
+
+  <!-- MODAL: CRIAR / EDITAR ALERTA -->
+  <div id="alertModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="alertModalTitle">Novo alerta</h2>
+        <button class="modal-close" data-close="alertModal" aria-label="Fechar">✕</button>
+      </div>
+      <form id="alertForm" class="modal-form">
+        <input type="hidden" id="editAlertId" />
+
+        <label class="field">
+          <span>Nome do produto</span>
+          <input id="inputName" type="text" required minlength="2" maxlength="120" placeholder="Ex: Fralda Pampers XG" />
+        </label>
+
+        <div class="price-row">
+          <label class="field">
+            <span>Preço mínimo (opcional)</span>
+            <input id="inputMinPrice" type="number" step="0.01" min="0" placeholder="Ex: 40" />
+          </label>
+          <label class="field">
+            <span>Preço máximo (alvo) *</span>
+            <input id="inputMaxPrice" type="number" step="0.01" min="0.01" required placeholder="Ex: 210" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Detalhes extras / Palavras-chave (opcional)</span>
+          <input id="inputKeywords" type="text" maxlength="200" placeholder="Ex: xg -pants (soma ao nome do produto)" />
+          <small>Complementos (ex: <code>xg</code>) somam ao nome. Use vírgula para sinônimos e hífen (-) para excluir.</small>
+        </label>
+
+        <div id="formError" class="form-error hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" data-close="alertModal">Cancelar</button>
+          <button type="submit" id="saveAlertBtn" class="primary-btn">Salvar alerta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTÓRICO DE OFERTAS DO ALERTA -->
+  <div id="offersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <div>
+          <h2 id="offersModalTitle">Ofertas encontradas</h2>
+          <p id="offersModalSub" class="subtitle"></p>
+        </div>
+        <button class="modal-close" data-close="offersModal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="priceChartBox" class="chart-box hidden"></div>
+      <div id="alertOffersList" class="offers-history-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MEUS INTERESSES -->
+  <div id="interestsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2>🎯 Meus interesses</h2>
+          <p class="subtitle">Escolha os temas para pré-filtrar seus Achadinhos</p>
+        </div>
+        <button class="modal-close" data-close="interestsModal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="interestsGrid" class="interests-grid"></div>
+      <div class="modal-actions">
+        <button type="button" id="clearInterestsBtn" class="secondary-btn">Ver tudo</button>
+        <button type="button" id="saveInterestsBtn" class="primary-btn">Salvar interesses</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AJUDA -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Como funciona o PromoRobot</h2>
+        <button class="modal-close" data-close="helpModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="help-content">
+        <p>O <strong>PromoRobot</strong> monitora sites de promoções e canais do Telegram e avisa você no chat apenas quando uma oferta bate com o seu produto e faixa de preço.</p>
+        <ul>
+          <li><strong>Sem limite de alertas:</strong> crie quantos alertas quiser.</li>
+          <li><strong>Faixa de preço:</strong> defina um preço mínimo para evitar acessórios baratos (ex: capinha quando você busca celular).</li>
+          <li><strong>Sinônimos:</strong> separe por vírgula (ex: <code>pampers xg, pampers xxg</code>).</li>
+          <li><strong>Excluir termos:</strong> use hífen antes da palavra (ex: <code>fralda pampers -pants</code>).</li>
+        </ul>
+        <div id="sourcesStatusBox" class="sources-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

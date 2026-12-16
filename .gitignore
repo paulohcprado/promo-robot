@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+*.session
+*.session-journal
+.pytest_cache/
+tools/
+*.log
+requirements_android.txt
+
+
