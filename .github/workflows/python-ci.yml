@@ -1,0 +1,42 @@
+name: Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Guardrail — verificar ausencia de arquivos sensiveis no repo
+        run: |
+          if [ -f ".env" ] || ls data/*.db >/dev/null 2>&1 || ls *.session >/dev/null 2>&1; then
+            echo "ERRO: Arquivo sensivel (.env, .db ou .session) encontrado no repositorio!"
+            exit 1
+          fi
+
+      - name: Run pytest
+        run: pytest -v tests
