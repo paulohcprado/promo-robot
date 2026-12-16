@@ -5,6 +5,11 @@ Todas as mudanças notáveis do **PromoRobot** são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] — 2026-12-15
+
+### Alterado
+- **README.md:** adicionada seção em destaque **⚡ Usar Agora (Sem Instalar Nada)** no topo com link direto para o bot público [@Robo_Promocao_Brasil_bot](https://t.me/Robo_Promocao_Brasil_bot) e comandos rápidos; instruções de deploy (*self-hosted*) movidas para seção claramente marcada como opcional para desenvolvedores.
+
 ## [1.0.0] — 2026-12-15
 
 Primeiro lançamento público estável do **PromoRobot**.
