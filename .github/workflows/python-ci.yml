@@ -39,4 +39,4 @@ jobs:
           fi
 
       - name: Run pytest
-        run: pytest -v tests
+        run: python -m pytest -v tests
