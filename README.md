@@ -1,22 +1,47 @@
 # 🤖 PromoRobot — Monitor Gratuito e Open-Source de Promoções no Telegram
 
+[![Telegram Bot](https://img.shields.io/badge/Usar%20no%20Telegram-%40Robo__Promocao__Brasil__bot-26A5E4?logo=telegram&logoColor=white)](https://t.me/Robo_Promocao_Brasil_bot)
 [![Python CI](https://github.com/paulohcprado/promo-robot/actions/workflows/python-ci.yml/badge.svg)](https://github.com/paulohcprado/promo-robot/actions/workflows/python-ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://github.com/paulohcprado/promo-robot)
-[![Telegram Bot + Mini App](https://img.shields.io/badge/Telegram-Bot%20%2B%20Mini%20App-26A5E4?logo=telegram&logoColor=white)](https://github.com/paulohcprado/promo-robot)
 [![Privacy by Design](https://img.shields.io/badge/Culture-Privacy%20by%20Design-00C853)](./PRIVACY.md)
 [![Security Policy](https://img.shields.io/badge/Security-SECURITY.md-1E88E5)](./SECURITY.md)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-2b9af3)](https://github.com/paulohcprado/promo-robot/releases)
+[![Release](https://img.shields.io/badge/Release-v1.0.1-2b9af3)](https://github.com/paulohcprado/promo-robot/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-[📖 A História](#-a-história--por-que-o-promorobot-surgiu) | [✨ Funcionalidades](#-funcionalidades) | [🔒 Privacidade](./PRIVACY.md) | [🛡️ Segurança](./SECURITY.md) | [🗺️ Mapa do Código](#%EF%B8%8F-mapa-clicável-do-código) | [🚀 Como Rodar](#-como-rodar) | [🤝 Contribuir](./CONTRIBUTING.md) | [📝 Changelog](./CHANGELOG.md)
+[⚡ Usar Agora (Sem Instalar Nada)](#-usar-agora-sem-instalar-nada) | [📖 A História](#-a-história--por-que-o-promorobot-surgiu) | [✨ Funcionalidades](#-funcionalidades) | [🔒 Privacidade](./PRIVACY.md) | [🛡️ Segurança](./SECURITY.md) | [🛠️ Rodar Própria Instância](#%EF%B8%8F-para-desenvolvedores--rodar-sua-própria-instância-opcional) | [📝 Changelog](./CHANGELOG.md)
 
 ---
 
 > **“Economizar tempo e dinheiro não deveria exigir silenciar 30 grupos de spam, aceitar limites artificiais de alertas ou passar por uma teia de redirecionamentos de afiliados.”**
 
-**PromoRobot** é um monitor de ofertas **gratuito, aberto e self-hosted** para o Telegram que combina um **Bot interativo** com um **Telegram Mini App visual** (*Meus alertas* e *Achadinhos*). Você informa o produto que deseja comprar e a sua **faixa de preço** (mínimo opcional + máximo); o robô garimpa promoções em sites agregadores e canais públicos do Telegram, limpa os links para apontar **direto para o produto na loja** e envia o alerta no chat somente quando a oferta realmente interessa.
+**PromoRobot** é um monitor de ofertas **gratuito e de código aberto** para o Telegram que combina um **Bot interativo** com um **Telegram Mini App visual** (*Meus alertas* e *Achadinhos*). Você informa o produto que deseja comprar e a sua **faixa de preço** (mínimo opcional + máximo); o robô garimpa promoções em sites agregadores e canais públicos do Telegram, limpa os links para apontar **direto para o produto na loja** e envia o alerta no chat somente quando a oferta realmente interessa.
 
-> **Versão atual: `v1.0.0`** — Pronto para uso pessoal ou **público multiusuário**, rodando no **Windows**, **Linux/VPS** ou até em um **celular Android parado via Termux**.
+> **Versão atual: `v1.0.1`** — Pronto para usar direto no Telegram em 30 segundos (ou hospedar sua própria instância, se preferir).
+
+---
+
+## ⚡ Usar Agora (Sem Instalar Nada)
+
+> **Você NÃO precisa instalar Python, criar conta de desenvolvedor nem configurar nada para usar o PromoRobot!**
+
+Basta abrir o bot público no Telegram e começar em 3 cliques:
+
+1. Acesse **👉 [@Robo_Promocao_Brasil_bot](https://t.me/Robo_Promocao_Brasil_bot)** no Telegram (celular, PC ou Web).
+2. Toque em **Iniciar** (`/start`).
+3. Toque no botão azul **📱 Abrir PromoRobot** para criar seus alertas, definir a faixa de preço e escolher seus **🎯 Interesses** (ou use `/criaalerta` e `/interesses` direto no chat).
+
+Pronto! Assim que surgir uma promoção dentro do seu filtro, o bot te avisa na hora com o **link direto do produto na loja** — gratuito, sem spam e sem links de afiliado.
+
+### 💡 Comandos Rápidos no Chat
+
+- `/criaalerta` — fluxo guiado passo a passo para criar um alerta
+- `/criaalerta Fralda Pampers XG | 210` — atalho rápido: avisa até R$ 210,00
+- `/criaalerta Notebook i5 | 2000-3500` — faixa de preço: avisa entre R$ 2.000 e R$ 3.500
+- `/criaalerta Fralda Pampers | 90 | xg -pants` — combina automaticamente e exclui `-pants`
+- `/interesses` — grava categorias favoritas (🍼 Bebês, 🏠 Casa, 💻 Tecnologia, etc.) para pré-filtrar `/achadinhos` e o Mini App
+- `/achadinhos` — últimas promoções limpas e paginadas
+- `/oqueperdi` — melhores ofertas dos seus alertas nas últimas 48h
+- `/listaalertas` e `/removealerta` — gerenciar seus alertas
 
 ---
 
@@ -132,7 +157,9 @@ Seguindo os princípios de **Privacy by Design** (detalhados em [PRIVACY.md](./P
 
 ---
 
-## 🚀 Como Rodar
+## 🛠️ Para Desenvolvedores — Rodar Sua Própria Instância (Opcional)
+
+> Esta seção é **opcional** — serve apenas se você quiser hospedar uma cópia própria do bot no seu computador, VPS ou celular Android. Para apenas usar o serviço pronto, clique em [@Robo_Promocao_Brasil_bot](https://t.me/Robo_Promocao_Brasil_bot).
 
 ### 1. Crie seu Bot no Telegram
 1. Converse com **@BotFather** no Telegram e envie `/newbot`.
@@ -164,17 +191,6 @@ Aponte um proxy reverso **Caddy** (`reverse_proxy 127.0.0.1:8000`) para HTTPS au
 1. Instale o **Termux** oficial (GitHub/F-Droid).
 2. Copie o projeto para o aparelho e execute [scripts/setup_termux.sh](./scripts/setup_termux.sh).
 3. Inicie com [scripts/start_android.sh](./scripts/start_android.sh) *(dica: ative limite de carga em 80% no aparelho)*.
-
----
-
-## 💡 Exemplos de Uso no Chat
-
-- `/criaalerta` — fluxo guiado passo a passo
-- `/criaalerta Fralda Pampers XG | 210` — avisa até R$ 210,00
-- `/criaalerta Notebook i5 | 2000-3500` — avisa entre R$ 2.000 e R$ 3.500
-- `/criaalerta Fralda Pampers | 90 | xg -pants` — combina automaticamente para `Fralda Pampers xg -pants`
-- `/criaalerta Fralda Pampers | 90 | pampers xg, pampers xxg -pants` — sinônimos (OU) + exclusão
-- `/interesses` — grava categorias favoritas para pré-filtrar `/achadinhos` e o Mini App
 
 ---
 
